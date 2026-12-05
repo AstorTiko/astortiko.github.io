@@ -6,7 +6,7 @@
     <title>Tigran Astor — дизайнер, делаю продукты с ИИ</title>
     <meta
       name="description"
-      content="Дизайнер. Делаю продукты и видео с ИИ вместо команды. Учу работать с нейросетями. Дневник — в Телеграме."
+      content="Дизайнер. Делаю мультики, видео и продукты с нейросетями. Помогаю освоить ИИ."
     />
     <meta name="theme-color" content="#141414" />
     <meta name="color-scheme" content="dark" />
@@ -21,7 +21,7 @@
     <meta property="og:title" content="Tigran Astor — дизайнер, делаю продукты с ИИ" />
     <meta
       property="og:description"
-      content="Дизайнер. Делаю продукты и видео с ИИ вместо команды. Учу работать с нейросетями. Дневник — в Телеграме."
+      content="Дизайнер. Делаю мультики, видео и продукты с нейросетями. Помогаю освоить ИИ."
     />
     <meta property="og:image" content="https://astortiko.github.io/assets/og.png" />
     <meta property="og:image:type" content="image/png" />
@@ -29,13 +29,13 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Чёрно-белое фото: Тигран улыбается за столиком. Рядом имя Tigran Astor, строка о нём и кнопка «Дневник в Телеграме»"
+      content="Портрет Тиграна Астора. Рядом имя Tigran Astor, описание и кнопка перехода в бота"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Tigran Astor — дизайнер, делаю продукты с ИИ" />
     <meta
       name="twitter:description"
-      content="Дизайнер. Делаю продукты и видео с ИИ вместо команды. Учу работать с нейросетями. Дневник — в Телеграме."
+      content="Дизайнер. Делаю мультики, видео и продукты с нейросетями. Помогаю освоить ИИ."
     />
     <meta name="twitter:image" content="https://astortiko.github.io/assets/og.png" />
     <style>
@@ -332,6 +332,57 @@
         font-weight: var(--fw-medium);
       }
 
+      .campaign {
+        margin-top: var(--s-24);
+        padding: var(--s-16);
+        border: var(--s-1) solid var(--color-border-round);
+        border-radius: var(--radius-surface);
+        background: var(--color-bg-surface);
+      }
+      .campaign__date {
+        color: var(--color-content-accent);
+        font-size: var(--f-14);
+        line-height: var(--lh-20);
+        font-weight: var(--fw-medium);
+      }
+      .campaign h2 {
+        margin-top: var(--s-8);
+        font-size: var(--f-28);
+        line-height: var(--lh-36);
+        font-weight: var(--fw-semibold);
+        text-wrap: balance;
+      }
+      .campaign__description,
+      .campaign__hint {
+        margin-top: var(--s-8);
+        color: var(--color-content-secondary);
+      }
+      .campaign__hint {
+        font-size: var(--f-14);
+        line-height: var(--lh-20);
+      }
+      .campaign .cta {
+        min-height: var(--s-48);
+        margin-top: var(--s-16);
+        padding-block: var(--s-8);
+        font-size: var(--f-16);
+        line-height: var(--lh-24);
+      }
+      .page:not([data-campaign='active']) :is(.campaign, .campaign-link),
+      .page[data-campaign='active'] .cta--default {
+        display: none;
+      }
+      @media (max-width: 899px) {
+        .page[data-campaign='active'] .photo {
+          min-height: 0;
+          max-height: var(--s-256);
+          aspect-ratio: 2 / 1;
+        }
+        .page[data-campaign='active'] .photo img {
+          object-position: 50% 49%;
+        }
+      }
+
       /* ══ The one coral action: a pill. The portfolio's corner fill (portavia): a dot in the lower-left
    corner floods the pill; once the flood is complete the pill's own colour follows it ══ */
       .cta {
@@ -423,6 +474,29 @@
         border-radius: 50%;
         object-fit: cover;
       }
+      .card__icon {
+        display: grid;
+        place-items: center;
+        width: var(--size-avatar);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--w-06);
+        box-shadow: inset 0 0 0 var(--s-1) var(--w-14);
+        color: var(--color-content-primary);
+      }
+      .card__icon svg {
+        width: var(--size-logo);
+        height: var(--size-logo);
+        fill: currentColor;
+      }
+      .section-label {
+        margin-top: var(--s-24);
+        margin-bottom: var(--s-12);
+        font-size: var(--f-14);
+        line-height: var(--lh-20);
+        font-weight: var(--fw-medium);
+        color: var(--color-content-secondary);
+      }
       .card__text {
         display: block;
         min-width: 0;
@@ -459,11 +533,37 @@
       .card:focus-visible .ic {
         color: var(--color-content-accent);
       }
+      .card--quiet {
+        min-height: var(--s-64);
+        padding: var(--s-12) var(--s-20) var(--s-12) var(--s-16);
+        background: transparent;
+        box-shadow: inset 0 0 0 var(--s-1) var(--w-08);
+      }
+      .card--quiet .card__avatar {
+        width: var(--s-40);
+        justify-self: center;
+      }
+      .card--quiet .card__avatar img {
+        opacity: 0.72;
+        filter: saturate(0.25);
+      }
+      .card--quiet .card__title {
+        font-size: var(--f-14);
+        line-height: var(--lh-20);
+        color: var(--color-content-secondary);
+      }
+      .card--quiet .card__meta {
+        font-size: var(--f-12);
+        line-height: var(--lh-16);
+      }
 
       /* ══ Networks · S-01 «ровный ряд» (its one use on the page): five round buttons in equal cells, the
    name under each. The ring is the button's edge; the icon sits in air, never on a filled chip ══ */
       .nets {
-        margin-top: var(--s-32);
+        margin-top: var(--s-24);
+      }
+      .nets .section-label {
+        margin-top: 0;
       }
       .nets__list {
         display: grid;
@@ -548,6 +648,12 @@
         }
         .card:hover {
           background-color: var(--color-bg-surface-hover);
+        }
+        .card--quiet:hover {
+          background-color: var(--w-06);
+        }
+        .card--quiet:hover .card__title {
+          color: var(--color-content-primary);
         }
         .card:hover .ic {
           color: var(--color-content-accent);
@@ -685,7 +791,8 @@
     </style>
   </head>
   <body ontouchstart="">
-    <div class="page">
+    <!-- Set data-campaign to "active" when an event is live; "off" shows the regular link page. -->
+    <div class="page" data-campaign="off">
       <header class="hero">
         <picture class="photo">
           <source type="image/webp" srcset="assets/tiko-portrait.webp" />
@@ -704,11 +811,28 @@
         <main>
           <h1 class="name enter" style="--i: 1">Tigran Astor</h1>
           <p class="bio enter" style="--i: 2">
-            <b>Дизайнер.</b> Делаю продукты и&nbsp;видео с&nbsp;ИИ&nbsp;вместо команды.
+            <b>Дизайнер.</b> Делаю мультики, видео и&nbsp;продукты с&nbsp;нейросетями. Помогаю
+            освоить&nbsp;ИИ.
           </p>
 
-          <a class="cta enter" style="--i: 3" href="https://t.me/astorneuro_bot?start=linkpage">
-            <span>Мультики и&nbsp;обучение</span>
+          <section class="campaign enter" style="--i: 3" aria-labelledby="campaign-title">
+            <p class="campaign__date">29 НОЯБРЯ · 16:00 МСК · ZOOM</p>
+            <h2 id="campaign-title">Как начать зарабатывать на&nbsp;нейросетях?</h2>
+            <p class="campaign__description">
+              На&nbsp;эфире разберут, какие услуги можно предложить с&nbsp;помощью ИИ, где искать
+              клиентов и&nbsp;с&nbsp;чего начать без опыта.
+            </p>
+            <a class="cta" href="https://t.me/m/d3BCx7cENTIy">
+              <span>Узнать подробности эфира</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </a>
+            <p class="campaign__hint">В&nbsp;Телеграме откроется готовое сообщение. Нажми «Отправить».</p>
+          </section>
+
+          <a class="cta cta--default enter" style="--i: 3" href="https://t.me/astorneuro_bot?start=linkpage">
+            <span>Обучение ИИ&nbsp;и&nbsp;мультики</span>
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 17 17 7M9 7h8v8" />
             </svg>
@@ -717,10 +841,28 @@
           <ul class="links" role="list">
             <li class="enter" style="--i: 4">
               <a class="card" href="https://t.me/tigran_astor" rel="me">
+                <span class="card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M21.9 4.6a1.1 1.1 0 0 0-1.15-.16L2.7 11.4c-.9.35-.88 1.63.03 1.95l4.4 1.54 1.7 5.33c.26.82 1.32 1.04 1.9.4l2.52-2.75 4.6 3.38c.75.55 1.82.14 2.02-.77l2.9-14.6a1.1 1.1 0 0 0-.87-1.28ZM9.5 14.3l8.1-5.2-6.4 6.6-.4 2.8-1.3-4.2Z"
+                    />
+                  </svg>
+                </span>
+                <span class="card__text">
+                  <span class="card__title">Telegram-канал</span>
+                  <span class="card__meta">ИИ&nbsp;на&nbsp;практике</span>
+                </span>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </li>
+            <li class="campaign-link enter" style="--i: 5">
+              <a class="card" href="https://t.me/astorneuro_bot?start=linkpage">
                 <picture class="card__avatar">
-                  <source type="image/webp" srcset="assets/tiko-avatar.webp" />
+                  <source type="image/webp" srcset="assets/astorneuro-avatar.webp" />
                   <img
-                    src="assets/tiko-avatar.jpg"
+                    src="assets/astorneuro-avatar.jpg"
                     width="48"
                     height="48"
                     alt=""
@@ -728,8 +870,8 @@
                   />
                 </picture>
                 <span class="card__text">
-                  <span class="card__title">Дневник в&nbsp;Телеграме</span>
-                  <span class="card__meta">@tigran_astor</span>
+                  <span class="card__title">Обучение ИИ&nbsp;и&nbsp;мультики</span>
+                  <span class="card__meta">@astorneuro_bot</span>
                 </span>
                 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M7 17 17 7M9 7h8v8" />
@@ -737,54 +879,6 @@
               </a>
             </li>
             <li class="enter" style="--i: 5">
-              <a class="card" href="https://www.instagram.com/astor_ai_media/" rel="me">
-                <picture class="card__avatar">
-                  <source type="image/webp" srcset="assets/astor-ai-avatar.webp" />
-                  <img
-                    src="assets/astor-ai-avatar.jpg"
-                    width="48"
-                    height="48"
-                    alt=""
-                    decoding="async"
-                  />
-                </picture>
-                <span class="card__text">
-                  <span class="card__title"
-                    >Astor AI<span class="card__note">&nbsp;—&nbsp;мультики на&nbsp;нейросетях</span></span
-                  >
-                  <span class="card__meta">@astor_ai_media</span>
-                </span>
-                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M9 7h8v8" />
-                </svg>
-              </a>
-            </li>
-            <li class="enter" style="--i: 6">
-              <a class="card" href="https://t.me/spenfold_bot?start=src_linkpage">
-                <picture class="card__avatar">
-                  <source type="image/webp" srcset="assets/spenfold-avatar.webp" />
-                  <img
-                    src="assets/spenfold-avatar.jpg"
-                    width="48"
-                    height="48"
-                    alt=""
-                    decoding="async"
-                  />
-                </picture>
-                <span class="card__text">
-                  <span class="card__title"
-                    >Spenfold<span class="card__note"
-                      >&nbsp;—&nbsp;семейный бюджет в&nbsp;Телеграме</span
-                    ></span
-                  >
-                  <span class="card__meta">@spenfold_bot</span>
-                </span>
-                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M9 7h8v8" />
-                </svg>
-              </a>
-            </li>
-            <li class="enter" style="--i: 7">
               <a class="card" href="https://t.me/tiko_astor" rel="me">
                 <picture class="card__avatar">
                   <source type="image/webp" srcset="assets/tiko-avatar.webp" />
@@ -807,7 +901,8 @@
             </li>
           </ul>
 
-          <nav class="nets enter" style="--i: 8" aria-label="Соцсети">
+          <nav class="nets enter" style="--i: 6" aria-label="Личные соцсети">
+            <p class="section-label">Личные соцсети</p>
             <ul class="nets__list" role="list">
               <li>
                 <a class="net" href="https://www.threads.com/@tigran.astor" rel="me">
@@ -871,6 +966,107 @@
               </li>
             </ul>
           </nav>
+
+          <p class="section-label enter" style="--i: 7">Мультики и&nbsp;сериалы</p>
+          <ul class="links" role="list">
+            <li class="enter" style="--i: 7">
+              <a class="card" href="https://www.youtube.com/@vstryahnimir" rel="me">
+                <picture class="card__avatar">
+                  <source type="image/webp" srcset="assets/vstryahnimir-avatar.webp" />
+                  <img
+                    src="assets/vstryahnimir-avatar.jpg"
+                    width="48"
+                    height="48"
+                    alt=""
+                    decoding="async"
+                  />
+                </picture>
+                <span class="card__text">
+                  <span class="card__title"
+                    >YouTube<span class="card__note">&nbsp;—&nbsp;мультики</span></span
+                  >
+                  <span class="card__meta">Встряхни мир</span>
+                </span>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </li>
+            <li class="enter" style="--i: 7">
+              <a
+                class="card"
+                href="https://www.instagram.com/astor.cartoons/"
+                rel="me"
+                aria-describedby="note-meta"
+              >
+                <picture class="card__avatar">
+                  <source type="image/webp" srcset="assets/astor-cartoons-avatar.webp" />
+                  <img
+                    src="assets/astor-cartoons-avatar.jpg"
+                    width="48"
+                    height="48"
+                    alt=""
+                    decoding="async"
+                  />
+                </picture>
+                <span class="card__text">
+                  <span class="card__title"
+                    >Instagram*<span class="card__note">&nbsp;—&nbsp;мультики</span></span
+                  >
+                  <span class="card__meta">Astor Cartoons</span>
+                </span>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </li>
+            <li class="enter" style="--i: 8">
+              <a class="card" href="https://www.youtube.com/@astor_ai_media" rel="me">
+                <picture class="card__avatar">
+                  <source type="image/webp" srcset="assets/astor-ai-avatar.webp" />
+                  <img
+                    src="assets/astor-ai-avatar.jpg"
+                    width="48"
+                    height="48"
+                    alt=""
+                    decoding="async"
+                  />
+                </picture>
+                <span class="card__text">
+                  <span class="card__title"
+                    >YouTube<span class="card__note">&nbsp;—&nbsp;сериалы</span></span
+                  >
+                  <span class="card__meta">Astor AI</span>
+                </span>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </li>
+            <li class="enter" style="--i: 8">
+              <a class="card card--quiet" href="https://t.me/spenfold_bot?start=src_linkpage">
+                <picture class="card__avatar">
+                  <source type="image/webp" srcset="assets/spenfold-avatar.webp" />
+                  <img
+                    src="assets/spenfold-avatar.jpg"
+                    width="40"
+                    height="40"
+                    alt=""
+                    decoding="async"
+                  />
+                </picture>
+                <span class="card__text">
+                  <span class="card__title"
+                    >Spenfold<span class="card__note">&nbsp;—&nbsp;семейный бюджет</span></span
+                  >
+                  <span class="card__meta">@spenfold_bot</span>
+                </span>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </li>
+          </ul>
         </main>
 
         <footer class="foot enter" style="--i: 8">
