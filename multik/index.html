@@ -59,7 +59,7 @@ h2 { font-size: 28px; line-height: 34px; }
 .need li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .need b { font-weight: 500; font-size: 18px; }
 .need span, .text p, .text li { color: var(--muted); }
-.need a, .text a, .foot a { color: var(--paper); text-decoration-color: var(--coral); text-underline-offset: 4px; }
+.need li a, .text a, .foot a { color: var(--paper); text-decoration-color: var(--coral); text-underline-offset: 4px; }
 
 /* Steps */
 .step { margin-top: 88px; scroll-margin-top: 24px; }
@@ -83,6 +83,14 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--
 .prompt pre { position: relative; margin-top: 16px; max-height: 148px; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 14px/22px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: var(--muted); -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent); }
 .prompt.open pre { max-height: none; -webkit-mask-image: none; mask-image: none; }
 mark { background: rgb(255 96 65 / 0.18); color: #ffb09e; border-radius: 4px; padding: 1px 3px; }
+.prompt.short { padding: 16px; border-color: rgb(255 96 65 / 0.5); background: rgb(255 96 65 / 0.08); }
+.prompt.short h3, .prompt.short .note, .prompt.short .more { display: none; }
+.prompt.short pre { margin: 0; max-height: none; -webkit-mask-image: none; mask-image: none; color: var(--paper); }
+.shot { justify-self: center; width: 100%; max-width: 300px; }
+.shot div { position: relative; }
+.shot img { border: 1px solid var(--line); }
+.shot i { position: absolute; right: -10px; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; background: var(--coral); color: var(--ink); display: grid; place-items: center; font: 600 16px/1 Rubik, sans-serif; box-shadow: 0 0 0 3px var(--page); }
+.one { max-width: 260px; }
 .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .bar button { min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 500; transition: transform 0.1s var(--ease), background-color 0.2s; }
 .copy { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--paper); color: var(--ink); min-width: 168px; }
@@ -137,7 +145,7 @@ mark { background: rgb(255 96 65 / 0.18); color: #ffb09e; border-radius: 4px; pa
   .text { position: sticky; top: 64px; align-self: start; }
   .bleed { margin-inline: 0; } .bleed figcaption { padding: 0; }
   .prompt { padding: 28px; }
-  .side.pair { grid-template-columns: 240px minmax(0, 1fr); gap: 24px; }
+  .side.pair { grid-template-columns: 280px minmax(0, 1fr); gap: 32px; }
   .end .box { padding: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -150,7 +158,7 @@ mark { background: rgb(255 96 65 / 0.18); color: #ffb09e; border-radius: 4px; pa
   <div class="film"><video data-auto src="assets/film.mp4" poster="assets/film.jpg" width="540" height="960" muted loop playsinline preload="metadata" aria-label="Мультик: пара едет в кабриолете вдоль моря"></video></div>
   <div>
     <h1>Мультик про себя по&nbsp;своим фото</h1>
-    <p class="lead">Такой ролик обошёлся мне в&nbsp;2,34&nbsp;доллара. Показываю, как сделать свой.</p>
+    <p class="lead">Показываю по&nbsp;шагам, как сделать такой&nbsp;же ролик.</p>
     <a class="cta" href="#s1">К&nbsp;первому шагу <svg class="ic"><use href="#dn" /></svg></a>
   </div>
 </div></header>
@@ -159,11 +167,10 @@ mark { background: rgb(255 96 65 / 0.18); color: #ffb09e; border-radius: 4px; pa
 <section class="need wrap">
   <h2>Что понадобится</h2>
   <ul>
-    <li><b>2–4 чётких фото</b><span>Лицо прямо, вполоборота, сбоку и&nbsp;в&nbsp;полный рост. Бери свои фото или спроси разрешения.</span></li>
-    <li><b>Компьютер с&nbsp;Chrome</b><span>И&nbsp;аккаунт Google, 18+.</span></li>
-    <li><b>Google Flow для картинок</b><span><a href="https://flow.google.com">flow.google.com</a>. Бонусы за&nbsp;картинки не&nbsp;списывает. Без подписки даёт до&nbsp;400 картинок в&nbsp;день на&nbsp;Nano Banana&nbsp;2.1. России и&nbsp;Беларуси в&nbsp;<a href="https://support.google.com/flow/answer/16353544?hl=en">списке стран</a> нет, и&nbsp;VPN, как пишет Google, не&nbsp;поможет. Казахстан, Армения, Грузия и&nbsp;Вьетнам есть.</span></li>
-    <li><b>Wan&nbsp;4.0 для видео</b><span>Запускается <a href="https://fal.ai/models/alibaba/happy-wan/image-to-video">на&nbsp;сайте fal</a>: 10&nbsp;центов за&nbsp;секунду в&nbsp;720p, до&nbsp;14&nbsp;декабря вдвое дешевле. Я&nbsp;запускал ту&nbsp;же модель через другой сервис.</span></li>
+    <li><b>2–4 своих фото</b><span>Подойдут обычные, с&nbsp;телефона. На&nbsp;них должно быть хорошо видно лицо спереди и&nbsp;сбоку, а&nbsp;на&nbsp;одном тебя в&nbsp;полный рост.</span></li>
+    <li><b>Аккаунт в&nbsp;AI&nbsp;Box</b><span>На&nbsp;этом сайте сделаем и&nbsp;картинки, и&nbsp;видео. Карта для регистрации не&nbsp;нужна, сразу дают 7,5&nbsp;токена: это три картинки. Для видео понадобится подписка.</span></li>
   </ul>
+  <a class="cta" href="https://myaibox.ai/?promo=8BZLD8CZ" target="_blank" rel="noopener sponsored">Регистрация в&nbsp;AI&nbsp;Box <svg class="ic"><use href="#up" /></svg></a>
 </section>
 
 <section class="step" id="s1"><div class="wrap">
@@ -171,15 +178,17 @@ mark { background: rgb(255 96 65 / 0.18); color: #ffb09e; border-radius: 4px; pa
     <h2><span class="no" style="font-size:16px;line-height:24px;letter-spacing:0">Шаг 1</span>Лист персонажа</h2>
     <p>Одна картинка, где ты со&nbsp;всех сторон. По&nbsp;ней нейросеть потом узнаёт лицо и&nbsp;одежду.</p>
     <ol>
-      <li>Открой Flow и&nbsp;создай проект.</li>
-      <li>Внизу нажми «+», загрузи фото и&nbsp;добавь их в&nbsp;запрос.</li>
-      <li>Справа в&nbsp;строке запроса нажми на&nbsp;название модели. Выбери «Изображение», 21:9 и&nbsp;Nano Banana&nbsp;2.1.</li>
-      <li>Вставь промпт и&nbsp;запусти.</li>
+      <li>Открой <a href="https://myaibox.ai/?promo=8BZLD8CZ" target="_blank" rel="noopener sponsored">AI&nbsp;Box</a>, зайди в&nbsp;«Изображения» и&nbsp;выбери модель Nano Banana PRO. GPT&nbsp;Image тоже подойдёт.</li>
+      <li>Загрузи свои фото в&nbsp;«Референсы».</li>
+      <li>Вставь промпт.</li>
+      <li>Поставь соотношение сторон 21:9, а&nbsp;в&nbsp;GPT&nbsp;Image 16:9.</li>
+      <li>Нажми «Сгенерировать» и&nbsp;скачай лист.</li>
     </ol>
     <p>Не&nbsp;похож? Запусти ещё раз или возьми фото крупнее. На&nbsp;мелком лице у&nbsp;меня сменился цвет глаз.</p>
   </div>
   <div class="side">
     <figure class="bleed"><img src="assets/sheet.webp" width="1568" height="667" loading="lazy" alt="Лист персонажа: три вида тела, большой портрет, поворот и профиль" /><figcaption>Лист героя. Тела без голов, так и&nbsp;надо: лицо остаётся только на&nbsp;портретах.</figcaption></figure>
+    <div class="side pair"><figure class="shot"><div><img src="assets/aibox-image.webp" width="634" height="1288" loading="lazy" alt="Настройки картинки в AI Box: модель, референсы, промпт и формат" /><i style="top:85.6%" aria-hidden="true">1</i><i style="top:17.8%" aria-hidden="true">2</i><i style="top:41.8%" aria-hidden="true">3</i><i style="top:66.1%" aria-hidden="true">4</i><i style="top:94.1%" aria-hidden="true">5</i></div></figure>
     <div class="prompt"><h3>Промпт для листа</h3><p class="note">Вставь целиком, менять ничего не нужно</p><pre lang="en">Output: one very wide horizontal picture, a character sheet of ONE cartoon hero. Redesign the person in the attached photos as the lead character of a big-studio 3D animated romantic comedy. Do not copy the photo and do not smooth it: model a new cartoon character from scratch. Ignore the background, light, pose and any other people in the photos.
 
 CARTOON DESIGN, obvious at first glance: big expressive eyes, about one and a half times larger than in life, with large bright irises and clean highlights; a simplified soft nose with a rounded tip; clear eyebrows; a smooth appealing face built from a few rounded forms; soft velvety skin of one clean warm colour with rosy cheeks and nose tip, no pores, no wrinkles; hair in big soft flowing locks with fine strands; a beard, if there is one, as one soft fluffy shape; a charming light closed-mouth smile. A good-looking ADULT with adult neck, jaw and shoulders, not a child, not a doll. No photorealism anywhere: not a photo, not a game scan, not a wax figure.
@@ -191,14 +200,14 @@ LEFT HALF: three full-body views of the same body, same height, feet on one leve
 CENTRE, about 30 percent of the width: one large front portrait, full picture height, with head and neck, looking into the camera, shoulders cut by the bottom edge.
 RIGHT COLUMN, about 20 percent of the width, two equal panels. Top: head and shoulders turned 45 degrees to the left of the picture. Bottom: exact side profile facing left. Only thin lines between the panels.
 
-CLOTHES, the same in all six views: plain black crew-neck T-shirt, plain dark-grey straight trousers, white sneakers. Exactly six views. No text, letters, numbers, logos or frames.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div>
+CLOTHES, the same in all six views: plain black crew-neck T-shirt, plain dark-grey straight trousers, white sneakers. Exactly six views. No text, letters, numbers, logos or frames.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div></div>
   </div>
 </div></section>
 
 <section class="step" id="s2"><div class="wrap">
   <div class="text">
     <h2><span class="no" style="font-size:16px;line-height:24px;letter-spacing:0">Шаг 2</span>Другая одежда</h2>
-    <p>Открой готовый лист и&nbsp;напиши под ним промпт. Наряд в&nbsp;скобках замени на&nbsp;свой.</p>
+    <p>Загрузи готовый лист в&nbsp;«Референсы» вместо фото и&nbsp;вставь промпт. Наряд в&nbsp;скобках замени на&nbsp;свой.</p>
     <p>Выбери наряд сейчас и&nbsp;больше его не&nbsp;меняй, иначе в&nbsp;каждой сцене герой будет одет по-разному.</p>
   </div>
   <div class="side">
@@ -210,8 +219,9 @@ CLOTHES, the same in all six views: plain black crew-neck T-shirt, plain dark-gr
 <section class="step" id="s3"><div class="wrap">
   <div class="text">
     <h2><span class="no" style="font-size:16px;line-height:24px;letter-spacing:0">Шаг 3</span>Кадры</h2>
-    <p>Открой лист, поставь формат 9:16 и&nbsp;сделай первый кадр. Остальные делай из&nbsp;него: меняй по&nbsp;одному действию.</p>
-    <p><b>Героев двое?</b> Открой лист одного, а&nbsp;лист второго добавь через «+». В&nbsp;конец промпта допиши: The second hero is exactly the person of the attached sheet. They are together in the scene.</p>
+    <p>Оставь в&nbsp;«Референсах» лист, поставь 9:16 и&nbsp;сделай первый кадр. Потом загрузи этот кадр вместо листа и&nbsp;меняй по&nbsp;одному действию.</p>
+    <p><b>Героев двое?</b> Загрузи оба листа, а&nbsp;в&nbsp;конец промпта добавь эту фразу.</p>
+    <div class="prompt short"><h3>Фраза для второго героя</h3><p class="note">Добавь в конец промпта</p><pre lang="en">The second hero is exactly the person of the second attached sheet. They are together in the scene.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div>
     <p><b>Снимай крупно и&nbsp;спереди.</b> Лицо хуже всего держится, когда герой далеко или повернул голову.</p>
   </div>
   <div class="side">
@@ -220,22 +230,27 @@ CLOTHES, the same in all six views: plain black crew-neck T-shirt, plain dark-gr
 Scene: <mark>[the hero sits by the window of a small cosy cafe in the evening, holding a cup of coffee, rain and city lights behind the glass]</mark>.
 Emotion: <mark>[pleasantly surprised, eyebrows a little up]</mark>.
 Close shot from the chest up, face large and turned to the camera, warm soft film light. One scene across the whole picture: no panels, no grey background, no text, no logos.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div>
-    <div class="prompt"><h3>Промпт для следующих кадров</h3><p class="note">Открой удачный кадр и замени действие</p><pre lang="en">Edit this picture. Keep the people exactly as they are: the same faces, head size and place, hair, clothes, background, light and camera. Change only this: <mark>[the hero laughs with eyes closed]</mark>. No text.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div>
+    <div class="prompt"><h3>Промпт для следующих кадров</h3><p class="note">Загрузи удачный кадр и замени действие</p><pre lang="en">Edit this picture. Keep the people exactly as they are: the same faces, head size and place, hair, clothes, background, light and camera. Change only this: <mark>[the hero laughs with eyes closed]</mark>. No text.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div>
   </div>
 </div></section>
 
 <section class="step" id="s4"><div class="wrap">
   <div class="text">
     <h2><span class="no" style="font-size:16px;line-height:24px;letter-spacing:0">Шаг 4</span>Оживить</h2>
-    <p>На&nbsp;сайте fal загрузи кадр как start image. Поставь 720p и&nbsp;3–4&nbsp;секунды: дальше лицо начинает меняться.</p>
-    <p><b>Одно простое действие на&nbsp;клип.</b></p>
-    <p>Перед запуском посмотри на&nbsp;цену: неудачный дубль тоже платный. Начни с&nbsp;одного клипа за&nbsp;30&nbsp;центов. Девять таких стоят 2,70&nbsp;доллара без переделок.</p>
+    <ol>
+      <li>В&nbsp;<a href="https://myaibox.ai/?promo=8BZLD8CZ" target="_blank" rel="noopener sponsored">AI&nbsp;Box</a> зайди в&nbsp;«Видео» и&nbsp;выбери модель HappyWan, она в&nbsp;разделе Wan.</li>
+      <li>Режим работы поставь «Первый кадр&nbsp;→ видео».</li>
+      <li>Загрузи свой кадр.</li>
+      <li>Вставь промпт.</li>
+      <li>Поставь 3&nbsp;секунды и&nbsp;720p. Если клип длиннее, лицо начинает меняться.</li>
+    </ol>
+    <p><b>Одно простое действие на&nbsp;клип.</b> Три секунды стоят около 20&nbsp;токенов, точная цена видна на&nbsp;кнопке.</p>
   </div>
   <div class="side pair">
-    <figure class="one"><video data-auto src="assets/clip.mp4" poster="assets/clip.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Клип: героиня в машине делает селфи"></video><figcaption>Один кадр после оживления.</figcaption></figure>
-    <div class="prompt"><h3>Промпт для видео</h3><p class="note">Замени действие и звук</p><pre lang="en">Stylized 3D animated film, one continuous shot, locked camera, no cuts. Continue exactly from the first frame: faces, eye size and colour, hair, clothes, background and light stay identical all the way. Heads stay in place.
+    <figure class="shot"><div><img src="assets/aibox-video.webp" width="634" height="1403" loading="lazy" alt="Настройки видео в AI Box: модель, режим, первый кадр, промпт и длительность" /><i style="top:86.7%" aria-hidden="true">1</i><i style="top:59.8%" aria-hidden="true">2</i><i style="top:15.3%" aria-hidden="true">3</i><i style="top:42.3%" aria-hidden="true">4</i><i style="top:70.0%" aria-hidden="true">5</i></div></figure>
+    <div class="side"><div class="prompt"><h3>Промпт для видео</h3><p class="note">Замени действие и звук</p><pre lang="en">Stylized 3D animated film, one continuous shot, locked camera, no cuts. Continue exactly from the first frame: faces, eye size and colour, hair, clothes, background and light stay identical all the way. Heads stay in place.
 Action: <mark>[the hero takes a small sip, raises the eyebrows and smiles]</mark>.
-Small precise acting, natural blinks. Sound: <mark>[quiet rain, soft cafe hum]</mark>. No speech, no music, no text.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div>
+Small precise acting, natural blinks. Sound: <mark>[quiet rain, soft cafe hum]</mark>. No speech, no music, no text.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div><figure class="one"><video data-auto src="assets/clip.mp4" poster="assets/clip.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Клип: героиня в машине делает селфи"></video><figcaption>Один кадр после оживления.</figcaption></figure></div>
   </div>
 </div></section>
 
@@ -252,7 +267,7 @@ Small precise acting, natural blinks. Sound: <mark>[quiet rain, soft cafe hum]</
 
 <section class="end wrap">
   <div class="box"><h2>Покажи, что получилось</h2><p>Кидай свой мультик в&nbsp;комментарии к&nbsp;посту в&nbsp;канале.</p><a class="cta" href="https://t.me/tigran_astor">Открыть канал <svg class="ic"><use href="#up" /></svg></a></div>
-  <footer class="foot"><p>Цены и&nbsp;лимиты сверил 8&nbsp;декабря 2026 по&nbsp;страницам <a href="https://support.google.com/flow/answer/16729550?hl=en">Google</a> и&nbsp;fal. Они меняются.</p><p>* Instagram принадлежит компании Meta, признанной экстремистской и&nbsp;запрещённой в&nbsp;России.</p><p><a href="https://astortiko.github.io/">Тигран Астор</a></p></footer>
+  <footer class="foot"><p>Цены сверил 9&nbsp;декабря 2026 на&nbsp;сайте AI&nbsp;Box, они меняются. Ссылка на&nbsp;AI&nbsp;Box партнёрская.</p><p>* Instagram принадлежит компании Meta, признанной экстремистской и&nbsp;запрещённой в&nbsp;России.</p><p><a href="https://astortiko.github.io/">Тигран Астор</a></p></footer>
 </section>
 </main>
 
