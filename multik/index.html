@@ -112,8 +112,11 @@ mark { background: rgb(255 96 65 / 0.18); color: #ffb09e; border-radius: 4px; pa
 .end { margin-top: 96px; }
 .end .box { border-radius: 32px; overflow: hidden; background: var(--surface); padding: 32px 24px; }
 .end p { margin-top: 12px; color: var(--muted); max-width: 46ch; }
-.end ul.left { margin-top: 12px; padding-left: 22px; color: var(--muted); }
-.end ul.left li + li { margin-top: 4px; }
+.behind { display: grid; gap: 24px; }
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.strip img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; border-radius: 16px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.chips li { padding: 4px 12px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); font-size: 14px; line-height: 20px; }
 .foot { margin-top: 32px; font-size: 14px; line-height: 20px; color: var(--muted); display: grid; gap: 8px; }
 
 /* Step dock */
@@ -149,6 +152,10 @@ mark { background: rgb(255 96 65 / 0.18); color: #ffb09e; border-radius: 4px; pa
   .prompt { padding: 28px; }
   .side.pair { grid-template-columns: 280px minmax(0, 1fr); gap: 32px; }
   .end .box { padding: 64px; }
+  .behind { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+  .behind .strip { order: 2; }
+  .strip img { aspect-ratio: 9 / 16; }
+  .strip img:nth-child(2) { margin-top: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
@@ -313,15 +320,16 @@ Sound: <mark>[wind, a quiet engine hum, evening sea]</mark>. No speech, no music
 </section>
 
 <section class="end wrap">
-  <div class="box"><h2>Что осталось за&nbsp;кадром</h2><p>Здесь один ролик без слов. Чтобы делать мультики сериями и&nbsp;на&nbsp;заказ, нужно ещё:</p>
-    <ul class="left">
-      <li>сюжет и&nbsp;сценарий серии;</li>
-      <li>голос и&nbsp;движение губ под&nbsp;него;</li>
-      <li>один герой во&nbsp;всех сериях;</li>
-      <li>монтаж под&nbsp;музыку;</li>
-      <li>где брать заказы.</li>
-    </ul>
-    <p>Этому учат на&nbsp;обучении. Напиши мне слово НАУЧИ, расскажу.</p><a class="cta" href="https://ig.me/m/tigran.astor" target="_blank" rel="noopener">Написать НАУЧИ <svg class="ic"><use href="#up" /></svg></a></div>
+  <div class="box behind">
+    <div class="strip" aria-hidden="true"><img src="assets/frame-04.webp" loading="lazy" alt="" /><img src="assets/frame-05.webp" loading="lazy" alt="" /><img src="assets/frame-09.webp" loading="lazy" alt="" /></div>
+    <div>
+      <h2>Что осталось за&nbsp;кадром</h2>
+      <p>Здесь один ролик без слов. Для серий и&nbsp;заказов нужно больше:</p>
+      <ul class="chips"><li>сценарий серии</li><li>голос и&nbsp;губы</li><li>один герой во&nbsp;всех сериях</li><li>монтаж под&nbsp;музыку</li><li>где брать заказы</li></ul>
+      <p>Этому учат на&nbsp;обучении. Расскажу подробно в&nbsp;Telegram.</p>
+      <a class="cta" href="https://t.me/astorneuro_bot?start=guide_multik" target="_blank" rel="noopener">Узнать в&nbsp;Telegram <svg class="ic"><use href="#up" /></svg></a>
+    </div>
+  </div>
 </section>
 
 <section class="end wrap" style="margin-top:24px">
