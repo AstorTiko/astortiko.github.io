@@ -112,6 +112,8 @@ mark { background: rgb(255 96 65 / 0.18); color: #ffb09e; border-radius: 4px; pa
 .end { margin-top: 96px; }
 .end .box { border-radius: 32px; overflow: hidden; background: var(--surface); padding: 32px 24px; }
 .end p { margin-top: 12px; color: var(--muted); max-width: 46ch; }
+.end ul.left { margin-top: 12px; padding-left: 22px; color: var(--muted); }
+.end ul.left li + li { margin-top: 4px; }
 .foot { margin-top: 32px; font-size: 14px; line-height: 20px; color: var(--muted); display: grid; gap: 8px; }
 
 /* Step dock */
@@ -242,15 +244,29 @@ Close shot from the chest up, face large and turned to the camera, warm soft fil
       <li>Режим работы поставь «Первый кадр&nbsp;→ видео».</li>
       <li>Загрузи свой кадр.</li>
       <li>Вставь промпт.</li>
-      <li>Поставь 3&nbsp;секунды и&nbsp;720p. Если клип длиннее, лицо начинает меняться.</li>
+      <li>Поставь 15&nbsp;секунд и&nbsp;720p.</li>
     </ol>
-    <p><b>Одно простое действие на&nbsp;клип.</b> Три секунды стоят около 20&nbsp;токенов, точная цена видна на&nbsp;кнопке.</p>
+    <p><b>Промпт расписан по&nbsp;секундам.</b> Каждая строка&nbsp;— одно действие на&nbsp;3–4 секунды. Так модель не&nbsp;торопится и&nbsp;не&nbsp;придумывает лишнего.</p>
+    <p><b>Двигается только то, что уже есть в&nbsp;кадре.</b> Нужно селфи&nbsp;— сделай в&nbsp;шаге&nbsp;3 кадр с&nbsp;телефоном в&nbsp;руке.</p>
+    <p>Мой мультик&nbsp;— это два таких клипа. Первый начинается с&nbsp;кадра, где она дуется, второй&nbsp;— с&nbsp;вечернего, где она спит у&nbsp;него на&nbsp;плече.</p>
+    <p>Можно рискнуть и&nbsp;поставить сразу 30&nbsp;секунд: HappyWan делает до&nbsp;45. Но&nbsp;если лицо поплывёт на&nbsp;20-й секунде, переделывать придётся весь клип.</p>
   </div>
   <div class="side pair">
-    <figure class="shot"><div><img src="assets/aibox-video.webp" width="634" height="1403" loading="lazy" alt="Настройки видео в AI Box: модель, режим, первый кадр, промпт и длительность" /><i style="top:86.7%" aria-hidden="true">1</i><i style="top:59.8%" aria-hidden="true">2</i><i style="top:15.3%" aria-hidden="true">3</i><i style="top:42.3%" aria-hidden="true">4</i><i style="top:70.0%" aria-hidden="true">5</i></div></figure>
-    <div class="side"><div class="prompt"><h3>Промпт для видео</h3><p class="note">Замени действие и звук</p><pre lang="en">Stylized 3D animated film, one continuous shot, locked camera, no cuts. Continue exactly from the first frame: faces, eye size and colour, hair, clothes, background and light stay identical all the way. Heads stay in place.
-Action: <mark>[the hero takes a small sip, raises the eyebrows and smiles]</mark>.
-Small precise acting, natural blinks. Sound: <mark>[quiet rain, soft cafe hum]</mark>. No speech, no music, no text.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div><figure class="one"><video data-auto src="assets/clip.mp4" poster="assets/clip.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Клип: героиня в машине делает селфи"></video><figcaption>Один кадр после оживления.</figcaption></figure></div>
+    <figure class="shot"><div><img src="assets/aibox-video.webp" width="634" height="1403" loading="lazy" alt="Настройки видео в AI Box: модель, режим, первый кадр, промпт и длительность 15 секунд" /><i style="top:86.7%" aria-hidden="true">1</i><i style="top:59.8%" aria-hidden="true">2</i><i style="top:15.3%" aria-hidden="true">3</i><i style="top:42.3%" aria-hidden="true">4</i><i style="top:70.0%" aria-hidden="true">5</i></div></figure>
+    <div class="side"><div class="prompt"><h3>Клип 1: обида, 15 секунд</h3><p class="note">Замени действия в скобках на свои, время оставь</p><pre lang="en">Stylized 3D animated film, 15 seconds, one continuous shot, locked camera, no cuts. Continue exactly from the first frame: faces, eye size and colour, hair, clothes, car, background and light stay identical all the way. Both people stay in their seats, heads keep their size and place.
+0-3 s: <mark>[the woman pouts with puffed cheeks and looks sideways at the driver]</mark>
+3-6 s: <mark>[the driver glances at her, smiles a little and looks back at the road]</mark>
+6-9 s: <mark>[she turns her face away and crosses her arms]</mark>
+9-12 s: <mark>[she peeks at him from the corner of her eye and quickly sticks out her tongue]</mark>
+12-15 s: <mark>[she sighs, her shoulders relax, her eyes slowly close]</mark>
+The driver keeps both hands on the wheel the whole time. Hair moves gently in the wind, the road and trees slide past behind them. Natural blinks, small precise acting.
+Sound: <mark>[wind, a quiet engine hum, the sea far away]</mark>. No speech, no music, no text.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div><div class="prompt"><h3>Клип 2: улыбка, 15 секунд</h3><p class="note">Загрузи вечерний кадр и вставь этот промпт</p><pre lang="en">Stylized 3D animated film, 15 seconds, one continuous shot, locked camera, no cuts. Continue exactly from the first frame: faces, eye size and colour, hair, clothes, car, background and light stay identical all the way. Both people stay in their seats, heads keep their size and place.
+0-4 s: <mark>[the woman sleeps on his shoulder and breathes slowly, the driver looks at the road]</mark>
+4-7 s: <mark>[he lowers his eyes to her without turning his head]</mark>
+7-11 s: <mark>[a soft warm smile slowly spreads across his face]</mark>
+11-15 s: <mark>[he looks back at the road and keeps the smile, she stays asleep]</mark>
+The driver keeps both hands on the wheel the whole time. Hair moves gently in the wind, the road and trees slide past behind them. Natural blinks, small precise acting.
+Sound: <mark>[wind, a quiet engine hum, evening sea]</mark>. No speech, no music, no text.</pre><div class="bar"><button class="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#cp" /></svg><span aria-live="polite">Скопировать</span></button><button class="more" type="button" aria-expanded="false">Показать целиком</button></div></div><figure class="one"><video data-auto src="assets/clip.mp4" poster="assets/clip.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Клип: героиня в машине делает селфи"></video><figcaption>Один кадр после оживления.</figcaption></figure></div>
   </div>
 </div></section>
 
@@ -259,13 +275,56 @@ Small precise acting, natural blinks. Sound: <mark>[quiet rain, soft cafe hum]</
     <h2><span class="no" style="font-size:16px;line-height:24px;letter-spacing:0">Шаг 5</span>Собрать</h2>
   </div>
   <div class="side text" style="position:static;display:block">
-    <p>Сложи клипы в&nbsp;любом видеоредакторе и&nbsp;обрежь места, где лицо поплыло. Склейки ставь в&nbsp;ритм песни.</p>
+    <p>Сложи клипы в&nbsp;любом видеоредакторе и&nbsp;обрежь места, где лицо поплыло. Склейки ставь в&nbsp;ритм песни. Из&nbsp;двух клипов по&nbsp;15&nbsp;секунд выходит ролик на&nbsp;30.</p>
     <p>Для рилса бери песню из&nbsp;библиотеки Instagram* прямо при публикации.</p>
     <p>Сюжет хватит самый простой. У&nbsp;меня одна машина, почти одна камера и&nbsp;шутка на&nbsp;каждую сцену.</p>
   </div>
 </div></section>
 
+<section class="need wrap" id="ideas">
+  <h2>Пять идей для первого мультика</h2>
+  <ul>
+    <li><b>Кафе</b><span>Он тайком таскает ложкой её десерт. В&nbsp;конце оказывается, что она давно доела его.</span></li>
+    <li><b>Утро</b><span>Звонит будильник, оба притворяются спящими, чтобы кофе варил другой.</span></li>
+    <li><b>Примерка</b><span>Она выходит в&nbsp;пятом наряде, он изображает восторг. В&nbsp;финале он сам примеряет шляпу.</span></li>
+    <li><b>Ужин по&nbsp;рецепту</b><span>Готовят по&nbsp;видео из&nbsp;телефона, всё идёт не&nbsp;так. Заканчивают пиццей из&nbsp;доставки.</span></li>
+    <li><b>Один герой</b><span>Первый день в&nbsp;спортзале: герой с&nbsp;серьёзным видом берёт самую лёгкую гантель.</span></li>
+  </ul>
+  <p style="margin-top:16px;color:var(--muted)">Одно место, одна шутка и&nbsp;тихий финал. Этого хватит.</p>
+</section>
+
+<section class="need wrap" id="fix">
+  <h2>Если лицо поплыло</h2>
+  <ul>
+    <li><b>Сменился цвет глаз или нос</b><span>Лицо на&nbsp;фото было мелким. Пересобери лист по&nbsp;фото крупнее.</span></li>
+    <li><b>Герой не&nbsp;похож в&nbsp;кадре</b><span>Он далеко или отвернулся. Снимай крупно и&nbsp;лицом к&nbsp;камере.</span></li>
+    <li><b>Лицо меняется к&nbsp;концу клипа</b><span>Обрежь этот хвост при сборке или раздели клип на&nbsp;два покороче.</span></li>
+    <li><b>Из&nbsp;ниоткуда появился предмет</b><span>Его не&nbsp;было в&nbsp;первом кадре. Сделай кадр, где он уже в&nbsp;руках.</span></li>
+  </ul>
+</section>
+
+<section class="need wrap" id="cost">
+  <h2>Сколько стоит</h2>
+  <ul>
+    <li><b>Лист и&nbsp;два кадра</b><span>Около 7,5&nbsp;токена, их&nbsp;дают при регистрации.</span></li>
+    <li><b>Два клипа по&nbsp;15&nbsp;секунд</b><span>150&nbsp;токенов в&nbsp;720p: секунда стоит 5.</span></li>
+    <li><b>Весь мультик на&nbsp;30&nbsp;секунд</b><span>Примерно 160&nbsp;токенов из&nbsp;720 в&nbsp;подписке. Оставь запас на&nbsp;переделки.</span></li>
+  </ul>
+</section>
+
 <section class="end wrap">
+  <div class="box"><h2>Что осталось за&nbsp;кадром</h2><p>Здесь один ролик без слов. Чтобы делать мультики сериями и&nbsp;на&nbsp;заказ, нужно ещё:</p>
+    <ul class="left">
+      <li>сюжет и&nbsp;сценарий серии;</li>
+      <li>голос и&nbsp;движение губ под&nbsp;него;</li>
+      <li>один герой во&nbsp;всех сериях;</li>
+      <li>монтаж под&nbsp;музыку;</li>
+      <li>где брать заказы.</li>
+    </ul>
+    <p>Этому учат на&nbsp;обучении. Напиши мне слово НАУЧИ, расскажу.</p><a class="cta" href="https://ig.me/m/tigran.astor" target="_blank" rel="noopener">Написать НАУЧИ <svg class="ic"><use href="#up" /></svg></a></div>
+</section>
+
+<section class="end wrap" style="margin-top:24px">
   <div class="box"><h2>Покажи, что получилось</h2><p>Кидай свой мультик в&nbsp;комментарии к&nbsp;посту в&nbsp;канале.</p><a class="cta" href="https://t.me/tigran_astor">Открыть канал <svg class="ic"><use href="#up" /></svg></a></div>
   <footer class="foot"><p>Цены сверил 9&nbsp;декабря 2026 на&nbsp;сайте AI&nbsp;Box, они меняются. Ссылка на&nbsp;AI&nbsp;Box партнёрская.</p><p>* Instagram принадлежит компании Meta, признанной экстремистской и&nbsp;запрещённой в&nbsp;России.</p><p><a href="https://astortiko.github.io/">Тигран Астор</a></p></footer>
 </section>
