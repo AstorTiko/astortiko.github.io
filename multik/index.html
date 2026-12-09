@@ -112,6 +112,11 @@ mark { background: rgb(255 96 65 / 0.18); color: #ffb09e; border-radius: 4px; pa
 .end { margin-top: 96px; }
 .end .box { border-radius: 32px; overflow: hidden; background: var(--surface); padding: 32px 24px; }
 .end p { margin-top: 12px; color: var(--muted); max-width: 46ch; }
+.sub { margin-top: 12px; color: var(--muted); max-width: 60ch; }
+.ideas li { gap: 8px; }
+.ideas span { display: grid; grid-template-columns: 24px 1fr; gap: 8px; }
+.ideas i { font-style: normal; color: var(--coral); font-weight: 500; }
+.need code { font: 400 13px/20px ui-monospace, 'SF Mono', Menlo, monospace; color: #ffb09e; background: rgb(255 96 65 / 0.12); border-radius: 6px; padding: 1px 5px; overflow-wrap: anywhere; }
 .behind { display: grid; gap: 24px; }
 .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .strip img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; border-radius: 16px; }
@@ -145,6 +150,7 @@ mark { background: rgb(255 96 65 / 0.18); color: #ffb09e; border-radius: 4px; pa
   h2 { font-size: 40px; line-height: 44px; }
   .need { margin-top: 64px; }
   .need li { grid-template-columns: 4fr 7fr; gap: 64px; padding: 20px 0; }
+  .ideas li { row-gap: 8px; } .ideas li b { grid-row: span 3; } .ideas li span { grid-column: 2; }
   .step { margin-top: 144px; scroll-margin-top: 64px; }
   .step .wrap { grid-template-columns: 4fr 7fr; gap: 64px; }
   .text { position: sticky; top: 64px; align-self: start; }
@@ -290,32 +296,25 @@ Sound: <mark>[wind, a quiet engine hum, evening sea]</mark>. No speech, no music
 
 <section class="need wrap" id="ideas">
   <h2>Пять идей для первого мультика</h2>
-  <ul>
-    <li><b>Кафе</b><span>Он тайком таскает ложкой её десерт. В&nbsp;конце оказывается, что она давно доела его.</span></li>
-    <li><b>Утро</b><span>Звонит будильник, оба притворяются спящими, чтобы кофе варил другой.</span></li>
-    <li><b>Примерка</b><span>Она выходит в&nbsp;пятом наряде, он изображает восторг. В&nbsp;финале он сам примеряет шляпу.</span></li>
-    <li><b>Ужин по&nbsp;рецепту</b><span>Готовят по&nbsp;видео из&nbsp;телефона, всё идёт не&nbsp;так. Заканчивают пиццей из&nbsp;доставки.</span></li>
-    <li><b>Один герой</b><span>Первый день в&nbsp;спортзале: герой с&nbsp;серьёзным видом берёт самую лёгкую гантель.</span></li>
+  <p class="sub">В каждой идее одно место, три кадра и тихий финал. Кадры делай в&nbsp;шаге&nbsp;3, потом оживляй по&nbsp;одному.</p>
+  <ul class="ideas">
+    <li><b>Чужой десерт</b><span><i>1</i>Кафе у&nbsp;окна. Она отвлеклась на&nbsp;телефон, он тянется ложкой к&nbsp;её чизкейку.</span><span><i>2</i>Она поднимает глаза, он замирает с&nbsp;ложкой у&nbsp;рта и&nbsp;невинно улыбается.</span><span><i>3</i>Он придвигает к&nbsp;себе свою тарелку, а&nbsp;она пустая. Она невинно облизывает свою ложку.</span></li>
+    <li><b>Кто варит кофе</b><span><i>1</i>Утро, кровать, звонит будильник. Оба лежат с&nbsp;закрытыми глазами.</span><span><i>2</i>Он приоткрывает один глаз и&nbsp;проверяет, спит ли&nbsp;она. Она тоже подглядывает.</span><span><i>3</i>Взгляды встречаются, оба зажмуриваются и&nbsp;отворачиваются. Будильник звонит дальше.</span></li>
+    <li><b>Пятый наряд</b><span><i>1</i>Примерочная. Она выходит в&nbsp;ярком платье, он сидит с&nbsp;пакетами и&nbsp;хлопает.</span><span><i>2</i>Пятый наряд. Он хлопает медленнее, глаза слипаются.</span><span><i>3</i>Она выходит снова, а&nbsp;он сам стоит у&nbsp;зеркала в&nbsp;широкополой шляпе и&nbsp;любуется собой.</span></li>
+    <li><b>Ужин по&nbsp;видео</b><span><i>1</i>Кухня. Телефон с&nbsp;рецептом стоит у&nbsp;стены, они уверенно режут овощи.</span><span><i>2</i>Из&nbsp;духовки валит дым, она машет полотенцем, он читает рецепт заново.</span><span><i>3</i>Они сидят на&nbsp;полу у&nbsp;плиты и&nbsp;едят пиццу из&nbsp;коробки.</span></li>
+    <li><b>Первая тренировка</b><span><i>1</i>Ты один в&nbsp;спортзале, с&nbsp;серьёзным лицом разминаешь шею перед стойкой с&nbsp;гантелями.</span><span><i>2</i>Пробуешь большую гантель, она не&nbsp;двигается. Делаешь вид, что так и&nbsp;задумано.</span><span><i>3</i>Гордо поднимаешь самую маленькую розовую гантель и&nbsp;смотришь в&nbsp;зеркало.</span></li>
   </ul>
-  <p style="margin-top:16px;color:var(--muted)">Одно место, одна шутка и&nbsp;тихий финал. Этого хватит.</p>
+  <p class="sub">Предмет из&nbsp;сцены, например ложка или гантель, должен быть виден в&nbsp;кадре с&nbsp;самого начала.</p>
 </section>
 
 <section class="need wrap" id="fix">
   <h2>Если лицо поплыло</h2>
   <ul>
-    <li><b>Сменился цвет глаз или нос</b><span>Лицо на&nbsp;фото было мелким. Пересобери лист по&nbsp;фото крупнее.</span></li>
-    <li><b>Герой не&nbsp;похож в&nbsp;кадре</b><span>Он далеко или отвернулся. Снимай крупно и&nbsp;лицом к&nbsp;камере.</span></li>
-    <li><b>Лицо меняется к&nbsp;концу клипа</b><span>Обрежь этот хвост при сборке или раздели клип на&nbsp;два покороче.</span></li>
-    <li><b>Из&nbsp;ниоткуда появился предмет</b><span>Его не&nbsp;было в&nbsp;первом кадре. Сделай кадр, где он уже в&nbsp;руках.</span></li>
-  </ul>
-</section>
-
-<section class="need wrap" id="cost">
-  <h2>Сколько стоит</h2>
-  <ul>
-    <li><b>Лист и&nbsp;два кадра</b><span>Около 7,5&nbsp;токена, их&nbsp;дают при регистрации.</span></li>
-    <li><b>Два клипа по&nbsp;15&nbsp;секунд</b><span>150&nbsp;токенов в&nbsp;720p: секунда стоит 5.</span></li>
-    <li><b>Весь мультик на&nbsp;30&nbsp;секунд</b><span>Примерно 160&nbsp;токенов из&nbsp;720 в&nbsp;подписке. Оставь запас на&nbsp;переделки.</span></li>
+    <li><b>Лист не&nbsp;похож на&nbsp;тебя</b><span>Нейросети не&nbsp;хватило лица. Возьми три фото без фильтров и&nbsp;очков: лицо крупно спереди, лицо в&nbsp;профиль, ты в&nbsp;полный рост. Запусти лист 2–3 раза и&nbsp;выбери лучший.</span></li>
+    <li><b>В&nbsp;кадре сменился цвет глаз, пробор или борода</b><span>Нейросеть тянет лицо к&nbsp;своему шаблону. Назови в&nbsp;конце промпта то, что уплывает, словами и&nbsp;с&nbsp;ориентиром, например: <code>Keep her eyes green and her hair parted on the left, exactly as on the sheet.</code></span></li>
+    <li><b>Каждый новый кадр чуть другой</b><span>Ты делаешь кадры заново с&nbsp;листа. Делай с&nbsp;листа только первый кадр, а&nbsp;следующие получай правкой удачного кадра промптом «Следующие кадры». Тогда лицо берётся из&nbsp;готового кадра.</span></li>
+    <li><b>В&nbsp;видео лицо меняется к&nbsp;концу клипа</b><span>Чем дальше от&nbsp;первого кадра, тем сильнее дрейф. Загрузи в&nbsp;поле «Последний кадр» следующий кадр из&nbsp;шага&nbsp;3: лицо будет закреплено с&nbsp;двух сторон. Или обрежь хвост при сборке.</span></li>
+    <li><b>Лицо ломается на&nbsp;повороте головы</b><span>Профиль и&nbsp;затылок нейросеть дорисовывает наугад. Проси двигать глазами, а&nbsp;не&nbsp;головой: <code>looks at him without turning the head</code>.</span></li>
   </ul>
 </section>
 
