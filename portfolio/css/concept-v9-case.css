@@ -1347,3 +1347,36 @@ span.need .need__tag { display: inline; margin: 0 6px 0 0; font-family: var(--f-
 
 .hero__pass dd { overflow-wrap: anywhere; }
 .hero__pass dd a { padding-block: 12px; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+
+.iph__s video { display: block; flex: 1 1 0; min-height: 0; width: 100%; height: auto; object-fit: cover; object-position: top; }
+.zoom--clip video { display: block; width: 100%; height: auto; }
+.js [data-clip] { cursor: pointer; }
+.js [data-clip]:focus-visible { outline: 2px solid var(--sf-brand); outline-offset: 4px; }
+.clip__p { position: absolute; z-index: 3; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: grid; place-items: center; background: rgb(0 0 0 / 0.6); color: #fff; opacity: 0; scale: 0.9; transition: opacity var(--dur-fade) ease, scale var(--dur-fade) ease; pointer-events: none; }
+.clip__p svg { width: 24px; height: 24px; }
+[data-clip].is-off .clip__p { opacity: 1; scale: 1; }
+
+
+@media (max-width: 767px) {
+  .hs--big { gap: var(--s-16); width: 100vw; margin-inline: calc(50% - 50vw); overflow-x: clip; }
+  .hs--big.hs--fan .hs__c--main { --phone-w: min(62vw, 320px); }
+  .hs--big.hs--fan .hs__c--ph:not(.hs__c--main) { --phone-w: min(50vw, 256px); }
+}
+
+.row--clip { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 260px); justify-content: center; align-items: center; gap: var(--s-64); }
+.row--clip > .cell { width: 100%; }
+.row--clip .cell figcaption { max-width: none; }
+@media (max-width: 767px) {
+  .row--clip { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--s-40); }
+  .row--clip > .cell .iph { width: min(62vw, 320px); }
+}
+
+.row--duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(196px, 22vw, 248px)); align-items: end; gap: var(--s-40); }
+.row--duo > .cell { width: 100%; }
+.row--duo > .cell .iph { width: 100%; } 
+.row--duo .cell figcaption { max-width: none; }
+@media (max-width: 767px) {
+  .row--duo { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--s-40); }
+  .row--duo > .cell .iph { width: min(62vw, 320px); }
+}

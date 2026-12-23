@@ -536,6 +536,7 @@ p { text-wrap: pretty; }
 .fly--olmoz, .plate[data-name="OLMOZ"] { background: #0b0a0c url(../img/concept-v8/bg-olmoz.webp) center / cover no-repeat; }
 .fly--technodar, .plate[data-name="Технодар"], .more__cov[data-name="Технодар"] { background: #0b0a0c url(../img/concept-v8/bg-technodar.webp) center / cover no-repeat; }
 .fly--sunwake, .plate[data-name="Sunwake"], .more__cov[data-name="Sunwake"] { background: #0b0a0c url(../img/concept-v8/bg-sunwake.webp) center / cover no-repeat; }
+.fly--shtab, .plate[data-name="Штаб"] { background: #0b0a0c url(../img/concept-v8/bg-shtab.webp) center / cover no-repeat; }
 .fly--velavoice, .plate[data-name="VelaVoice"], .more__cov[data-name="VelaVoice"] { background: #0b0a0c url(../img/concept-v8/bg-velavoice.webp) center / cover no-repeat; }
 .fly--dalvo, .plate[data-name="Dalvo"], .more__cov[data-name="Dalvo"] { background: #0b0a0c url(../img/concept-v8/bg-dalvo.webp) center / cover no-repeat; }
 .fly--indigo { background: var(--grad-indigo); }
